@@ -2,8 +2,7 @@ import { ApolloClient, InMemoryCache, createHttpLink } from '@apollo/client';
 import { setContext } from '@apollo/client/link/context';
 
 const httpLink = createHttpLink({
-  // uri: 'http://localhost:8000/graphql/',
-  uri: 'https://54-160-151-122.sslip.io/graphql/',
+  uri: import.meta.env.VITE_GRAPHQL_API_URL || 'http://localhost:8000/graphql/',
 });
 
 const authLink = setContext((_, { headers }) => {

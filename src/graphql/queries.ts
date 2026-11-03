@@ -120,8 +120,8 @@ export const DASHBOARD_QUERY = gql`
 `;
 
 export const GET_REPORTS_DATA = gql`
-  query GetReportsData {
-    dashboardStats {
+  query GetReportsData($year: Int) {
+    dashboardStats(year: $year) {
       totalMembers
       activeMembers
       inactiveMembers
@@ -147,6 +147,15 @@ export const GET_REPORTS_DATA = gql`
         createdAt
         memberName
       }
+    }
+  }
+`;
+
+export const GET_REPORTS_TREND = gql`
+  query GetReportTrend($period: String!, $year: Int, $month: Int) {
+    reportTrend(period: $period, year: $year, month: $month) {
+      name
+      value
     }
   }
 `;

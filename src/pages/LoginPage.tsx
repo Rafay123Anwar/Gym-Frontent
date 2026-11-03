@@ -27,7 +27,11 @@ export default function LoginPage() {
     setError('');
     try {
       // const res = await fetch('http://localhost:8000/api/token/', {
-      const res = await fetch('https://54-160-151-122.sslip.io/api/token/', {
+      // const res = await fetch('https://54-160-151-122.sslip.io/api/token/', {
+      const graphqlUrl = import.meta.env.VITE_GRAPHQL_API_URL || 'http://localhost:8000/graphql/';
+      const tokenUrl = graphqlUrl.replace(/\/graphql\/?$/, '/api/token/');
+
+      const res = await fetch(tokenUrl, {
 
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
